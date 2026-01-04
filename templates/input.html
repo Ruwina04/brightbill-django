@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="mb-4">Select Appliance & Duration</h2>
+
+<form method="post" class="card shadow-sm p-4">
+  {% csrf_token %}
+
+  <!-- Appliance Dropdown -->
+  <div class="mb-3">
+    <label class="form-label">Choose Appliance</label>
+    <select class="form-select searchable-dropdown" name="appliance" required>
+      {% for appliance in appliances %}
+        <option value="{{ appliance }}">{{ appliance }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <!-- Number of Appliances -->
+  <div class="mb-3">
+    <label class="form-label">Number of Appliances</label>
+    <input type="number" class="form-control" name="quantity" value="1" min="1" required>
+  </div>
+
+  <!-- Duration -->
+  <div class="mb-3">
+    <label class="form-label">Duration</label>
+    <input type="text" class="form-control" name="duration" placeholder="e.g. 5 hours, 2 days, 1 week" required>
+    <div class="form-text">Enter time in hours, days, weeks, months, or years.</div>
+  </div>
+
+  <!-- Submit -->
+  <button type="submit" class="btn btn-success">Predict</button>
+</form>
+{% endblock %}

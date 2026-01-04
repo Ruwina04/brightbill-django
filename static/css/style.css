@@ -1,0 +1,67 @@
+/* General Body Styling */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f8f9fa;
+  color: #333;
+}
+
+/* Headings */
+h1, h2, h3, h4, h5 {
+  color: #004085;
+  font-weight: 600;
+}
+
+/* Navbar */
+.navbar {
+  background: linear-gradient(90deg, #0044cc, #0066ff);
+}
+
+.navbar-brand {
+  font-size: 1.5rem;
+}
+
+/* Footer */
+footer {
+  background: linear-gradient(90deg, #0044cc, #0066ff);
+  font-size: 0.9rem;
+}
+
+/* Cards */
+.card {
+  border-radius: 12px;
+  border: none;
+  background-color: #fff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.card p {
+  margin-bottom: 0.6rem;
+}
+
+/* Buttons */
+.btn-primary,
+.btn-success,
+.btn-outline-primary,
+.btn-outline-secondary {
+  border-radius: 8px;
+  padding: 8px 18px;
+  font-weight: 500;
+}
+
+/* List Group (Bill Breakdown) */
+.list-group-item {
+  font-size: 0.95rem;
+}
+
+/* Chart */
+img {
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  padding: 5px;
+  background: #fff;
+}
+
+/* Input Fields */
+input, select {
+  border-radius: 6px !important;
+}

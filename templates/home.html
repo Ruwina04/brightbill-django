@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="text-center">
+  <h1 class="mb-3">Welcome to BrightBill ⚡</h1>
+  <p class="lead">
+    BrightBill helps you predict electricity consumption and estimated bill amounts
+    for the appliances you use every day. Simply choose an appliance, enter how long you
+    plan to use it, and get instant results based on the official KSEB tariff slabs.
+  </p>
+  <a href="{% url 'input' %}" class="btn btn-lg btn-primary mt-4">Get Started</a>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="mb-4">Prediction Result</h2>
+
+<!-- Main Result Card -->
+<div class="card shadow-sm p-4">
+  <p><strong>Appliance:</strong> {{ appliance }}</p>
+  <p><strong>Number of Appliances:</strong> {{ quantity }}</p>
+  <p><strong>Duration:</strong> {{ duration }}</p>
+  <p><strong>Consumption:</strong> {{ units }} kWh</p>
+  <p class="fs-5"><strong>Total Estimated Bill:</strong> ₹{{ bill }}</p>
+</div>
+
+<!-- Bill Breakdown -->
+<h4 class="mt-4">Bill Breakdown</h4>
+<ul class="list-group">
+  {% for key, value in breakdown %}
+    <li class="list-group-item d-flex justify-content-between">
+      <span>{{ key }}</span>
+      <span>₹{{ value|floatformat:2 }}</span>
+    </li>
+  {% endfor %}
+</ul>
+
+<!-- Chart -->
+{% if chart_url %}
+  <div class="mt-4 text-center">
+    <h5>Visual Representation</h5>
+    <img src="{{ chart_url }}" alt="Bill Breakdown Chart"
+         class="img-fluid rounded shadow-sm" style="max-width: 600px;">
+  </div>
+{% endif %}
+
+<!-- Action Buttons -->
+<div class="mt-4">
+  <a href="{% url 'input' %}" class="btn btn-outline-primary">Try Another</a>
+  <a href="{% url 'home' %}" class="btn btn-outline-secondary">Back to Home</a>
+</div>
+{% endblock %}
